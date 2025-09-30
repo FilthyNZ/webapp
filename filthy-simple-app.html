@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Filthy - High Performance Biodegradable Bike Cleaner. Made in New Zealand.">
+    <meta name="theme-color" content="#17a2b8">
+    <title>Filthy - High Performance Bike Cleaner</title>
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+            background: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        nav {
+            background: linear-gradient(135deg, #17a2b8 0%, #138496 100%);
+            color: white;
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo-circle {
+            width: 48px;
+            height: 48px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #17a2b8;
+            font-size: 1.5rem;
+        }
+
+        .logo-text h1 {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .logo-text p {
+            font-size: 0.75rem;
+            opacity: 0.9;
+        }
+
+        .nav-links {
+            display: none;
+            gap: 1.5rem;
+        }
+
+        .nav-links button {
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            font-size: 1rem;
+            padding: 0.5rem;
+        }
+
+        .nav-links button:hover { opacity: 0.8; }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .cart-btn {
+            position: relative;
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            font-size: 1.5rem;
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #dc3545;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+
+        .menu-btn {
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            font-size: 1.5rem;
+        }
+
+        .mobile-menu {
+            display: none;
+            width: 100%;
+            background: #138496;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+
+        .mobile-menu.active { display: block; }
+
+        .mobile-menu button {
+            display: block;
+            width: 100%;
+            text-align: left;
+            padding: 0.75rem;
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        .page { display: none; }
+        .page.active { display: block; }
+
+        /* Hero */
+        .hero {
+            background: linear-gradient(135deg, #17a2b8 0%, #138496 100%);
+            color: white;
+            padding: 4rem 2rem;
+            border-radius: 12px;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            font-weight: bold;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: white;
+            color: #17a2b8;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .btn:hover { transform: translateY(-2px); }
+
+        .btn-primary {
+            background: #17a2b8;
+            color: white;
+        }
+
+        /* Grid */
+        .grid {
+            display: grid;
+            gap: 2rem;
+            margin-bottom: 3rem;
+            grid-template-columns: 1fr;
+        }
+
+        /* Cards */
+        .card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border: 2px solid #e0f7fa;
+        }
+
+        .card h3 {
+            color: #17a2b8;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .card p {
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        /* Products */
+        .product-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border: 2px solid #e0f7fa;
+        }
+
+        .product-card:hover { border-color: #17a2b8; }
+
+        .product-image {
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(135deg, #17a2b8 0%, #138496 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            color: white;
+            font-weight: bold;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .product-info p {
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .price {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #17a2b8;
+        }
+
+        .add-to-cart {
+            background: #17a2b8;
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .add-to-cart:hover { background: #138496; }
+
+        /* Stockists */
+        .region-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border: 2px solid #e0f7fa;
+            margin-bottom: 2rem;
+        }
+
+        .region-card h3 {
+            color: #17a2b8;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .stores-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .store-item {
+            background: #e0f7fa;
+            padding: 1rem;
+            border-radius: 8px;
+        }
+
+        .store-item a {
+            color: #17a2b8;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .store-item a:hover { text-decoration: underline; }
+
+        .store-location {
+            font-size: 0.875rem;
+            color: #666;
+            margin-top: 0.25rem;
+        }
+
+        /* Contact */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .contact-item {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .contact-item a {
+            color: #17a2b8;
+            text-decoration: none;
+        }
+
+        .contact-item a:hover { text-decoration: underline; }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            font-weight: bold;
+            color: #333;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            padding: 0.75rem;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 1rem;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #17a2b8;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* Cart */
+        .cart-empty {
+            text-align: center;
+            padding: 4rem 2rem;
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 1rem;
+            padding: 1.5rem;
+            border-bottom: 1px solid #eee;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .cart-item:last-child { border-bottom: none; }
+
+        .cart-item-image {
+            width: 80px;
+            height: 80px;
+            background: #e0f7fa;
+            border-radius: 8px;
+            flex-shrink: 0;
+        }
+
+        .cart-item-info {
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .cart-item-info h3 {
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .cart-item-price {
+            color: #17a2b8;
+            font-weight: bold;
+        }
+
+        .cart-item-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .quantity-btn {
+            width: 32px;
+            height: 32px;
+            border: none;
+            background: #eee;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .quantity-btn:hover { background: #ddd; }
+
+        .quantity {
+            min-width: 40px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .remove-btn {
+            background: none;
+            border: none;
+            color: #dc3545;
+            cursor: pointer;
+            font-size: 1.5rem;
+        }
+
+        .cart-total {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            margin-top: 2rem;
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 1.5rem;
+        }
+
+        .total-amount { color: #17a2b8; }
+
+        .checkout-btn {
+            display: block;
+            width: 100%;
+            padding: 1rem;
+            background: #17a2b8;
+            color: white;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .checkout-btn:hover { background: #138496; }
+
+        /* Footer */
+        footer {
+            background: #2c3e50;
+            color: white;
+            padding: 2rem 1rem;
+            margin-top: 4rem;
+            text-align: center;
+        }
+
+        footer h3 {
+            color: #17a2b8;
+            margin-bottom: 0.5rem;
+        }
+
+        footer a {
+            color: white;
+            text-decoration: none;
+            margin: 0 1rem;
+        }
+
+        footer a:hover { color: #17a2b8; }
+
+        .how-to-use {
+            list-style: none;
+            counter-reset: step-counter;
+        }
+
+        .how-to-use li {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            counter-increment: step-counter;
+        }
+
+        .how-to-use li::before {
+            content: counter(step-counter);
+            background: #17a2b8;
+            color: white;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-weight: bold;
+            font-size: 0.875rem;
+        }
+
+        .page-header {
+            background: linear-gradient(135deg, #17a2b8 0%, #138496 100%);
+            color: white;
+            padding: 3rem 2rem;
+            border-radius: 12px;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .page-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-header p { opacity: 0.9; }
+
+        /* Responsive */
+        @media (min-width: 768px) {
+            .nav-links { display: flex; }
+            .menu-btn { display: none; }
+            .grid { grid-template-columns: repeat(2, 1fr); }
+            .contact-grid { grid-template-columns: repeat(2, 1fr); }
+            .hero h2 { font-size: 3rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">
+                <div class="logo-circle">F</div>
+                <div class="logo-text">
+                    <h1>Filthy</h1>
+                    <p>Keep It Clean</p>
+                </div>
+            </div>
+
+            <div class="nav-links">
+                <button onclick="showPage('home')">Home</button>
+                <button onclick="showPage('products')">Products</button>
+                <button onclick="showPage('stockists')">Stockists</button>
+                <button onclick="showPage('contact')">Contact</button>
+            </div>
+
+            <div class="nav-actions">
+                <button class="cart-btn" onclick="showPage('cart')">
+                    🛒
+                    <span class="cart-badge" id="cart-count">0</span>
+                </button>
+                <button class="menu-btn" onclick="toggleMenu()">☰</button>
+            </div>
+        </div>
+
+        <div class="mobile-menu" id="mobileMenu">
+            <button onclick="showPage('home'); toggleMenu()">Home</button>
+            <button onclick="showPage('products'); toggleMenu()">Products</button>
+            <button onclick="showPage('stockists'); toggleMenu()">Stockists</button>
+            <button onclick="showPage('contact'); toggleMenu()">Contact</button>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Home Page -->
+        <div class="page active" id="home">
+            <div class="hero">
+                <h2>High Performance Bike Cleaner</h2>
+                <p>Made, tested and developed in Aotearoa</p>
+                <p>Biodegradable and in packaging made from recycled materials</p>
+                <button class="btn" onclick="showPage('products')">Shop Now →</button>
+            </div>
+
+            <div class="grid">
+                <div class="card">
+                    <h3>Works Hard So You Don't Have To!</h3>
+                    <p>Born in the Southern Alps of Aotearoa, Filthy is a blend of the finest earth moving ingredients known to man.</p>
+                    <p>Made and extensively tested in New Zealand by dedicated mud grovellers, Filthy is designed to remove mother nature's finest boggy matter with minimal time and energy.</p>
+                </div>
+
+                <div class="card">
+                    <h3>How To Use</h3>
+                    <ol class="how-to-use">
+                        <li>Hose off the chunky stuff</li>
+                        <li>Spray on Filthy and wait 5 minutes (don't let it dry)</li>
+                        <li>Hose again and walk away</li>
+                        <li>Lube your chain to prevent rust</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>A Message from the New Owner</h3>
+                <div class="grid">
+                    <div>
+                        <h4 style="color: #17a2b8; margin-bottom: 1rem;">A Farewell from Nick</h4>
+                        <p>When I first started filthy.net.nz, it came from my passion for mountain biking and the drive to create a cleaning fluid that really worked. Now it's time for the next chapter. I'm delighted to hand the business over to Zach Paulin.</p>
+                        <p style="text-align: right; font-weight: bold; color: #17a2b8;">— Nick Dalton, Founder</p>
+                    </div>
+                    <div>
+                        <h4 style="color: #17a2b8; margin-bottom: 1rem;">A Hello from Zach</h4>
+                        <p>Hello, I'm Zach Paulin, and I'm excited to continue the filthy.net.nz journey. My promise is simple: I'll make sure every customer is treated with the care, attention, and respect you deserve.</p>
+                        <p style="text-align: right; font-weight: bold; color: #17a2b8;">— Zach Paulin</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Products Page -->
+        <div class="page" id="products">
+            <div class="page-header">
+                <h2>Our Products</h2>
+                <p>High performance bike cleaning solutions</p>
+            </div>
+
+            <div class="grid" id="product-list"></div>
+
+            <div class="card">
+                <h3>Why Choose Filthy?</h3>
+                <p>✓ <strong>Biodegradable:</strong> Good for your bike, good for the planet</p>
+                <p>✓ <strong>Made in NZ:</strong> Tested in the Southern Alps by real riders</p>
+                <p>✓ <strong>Recycled packaging:</strong> Sustainable from bottle to formula</p>
+                <p>✓ <strong>No pressure washer needed:</strong> Gentle on bearings, tough on dirt</p>
+            </div>
+        </div>
+
+        <!-- Stockists Page -->
+        <div class="page" id="stockists">
+            <div class="page-header">
+                <h2>Find Filthy Near You</h2>
+                <p>Available at quality bike shops across New Zealand</p>
+            </div>
+
+            <div id="stockists-list"></div>
+
+            <div class="card" style="background: #17a2b8; color: white; text-align: center;">
+                <h3 style="color: white;">Want to Stock Filthy?</h3>
+                <p style="color: white;">Are you a bike shop interested in carrying Filthy products?</p>
+                <button class="btn" onclick="showPage('contact')">Get In Touch</button>
+            </div>
+        </div>
+
+        <!-- Contact Page -->
+        <div class="page" id="contact">
+            <div class="page-header">
+                <h2>Contact Us</h2>
+                <p>We'd love to hear from you</p>
+            </div>
+
+            <div class="contact-grid">
+                <div class="card">
+                    <h3>Get In Touch</h3>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <span style="font-size: 1.5rem;">📧</span>
+                            <div>
+                                <h4>Email</h4>
+                                <a href="mailto:sales@filthy.net.nz">sales@filthy.net.nz</a>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <span style="font-size: 1.5rem;">📞</span>
+                            <div>
+                                <h4>Phone</h4>
+                                <a href="tel:+64211045732">+64 (0)21 104 5732</a>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <span style="font-size: 1.5rem;">📍</span>
+                            <div>
+                                <h4>Location</h4>
+                                <p>New Zealand</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid #e0f7fa;">
+                        <h4 style="margin-bottom: 0.5rem;">Business Hours</h4>
+                        <p>Monday - Friday: 9am - 5pm NZST</p>
+                        <p>Weekend: Contact via email</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Send Us a Message</h3>
+                    <div class="form-group">
+                        <label>Name</label>
+                        <input type="text" id="contactName" placeholder="Your name">
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="contactEmail" placeholder="your@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label>Message</label>
+                        <textarea id="contactMessage" placeholder="How can we help you?"></textarea>
+                    </div>
+                    <button class="btn btn-primary" style="width: 100%;" onclick="sendMessage()">Send Message</button>
+                    <p style="text-align: center; font-size: 0.875rem; color: #666; margin-top: 0.5rem;">This will open your email client</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cart Page -->
+        <div class="page" id="cart">
+            <div class="page-header">
+                <h2>Your Cart</h2>
+            </div>
+            <div id="cart-content"></div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <h3>Filthy</h3>
+        <p style="color: #aaa; margin-bottom: 1rem;">Whatever You're Into® Keep It Clean</p>
+        <div style="margin-bottom: 1rem;">
+            <a href="mailto:sales@filthy.net.nz">Email</a>
+            <a href="tel:+64211045732">Phone</a>
+        </div>
+        <p style="font-size: 0.875rem; color: #888;">© 2025 Filthy. Made in Aotearoa. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Products Data
+        const products = [
+            {
+                id: 1,
+                name: '1L Filthy Bike Cleaner - Spray Bottle',
+                price: 29.99,
+                description: 'Ready-to-use spray bottle for quick and easy bike cleaning'
+            },
+            {
+                id: 2,
+                name: '4L Filthy Bike Cleaner - Concentrate',
+                price: 79.99,
+                description: 'Large concentrate bottle - perfect for serious riders and bike shops'
+            }
+        ];
+
+        // Stockists Data
+        const stockists = [
+            {
+                region: 'Top Of The South',
+                stores: [
+                    { name: 'Gearshop', location: 'Nelson' },
+                    { name: 'My Ride', location: 'Richmond' },
+                    { name: 'My Ride', location: 'Motueka' },
+                    { name: 'Nelson Motorcycles', location: 'Nelson' },
+                    { name: 'The Bike Station', location: 'Nelson' },
+                    { name: 'Bikes and Scooters', location: 'Blenheim' },
+                    { name: 'B-Rad Cycles', location: 'Nelson' }
+                ]
+            },
+            {
+                region: 'Canterbury',
+                stores: [
+                    { name: 'Around Again Cycles', location: 'Christchurch', url: 'http://www.aroundagaincycles.co.nz/' },
+                    { name: 'Nomadic Cycles', location: 'Christchurch' },
+                    { name: 'Scotty Browns Cycling Emporium', location: 'Christchurch', url: 'https://scottybrowns.com/' },
+                    { name: 'Motorcycling Down Under', location: 'Christchurch', url: 'https://www.facebook.com/motorcyclingdownunderltd/' },
+                    { name: 'Hanmer Adventure Centre', location: 'Hanmer Springs', url: 'https://www.hanmeradventure.co.nz/' }
+                ]
+            },
+            {
+                region: 'Central Otago',
+                stores: [
+                    { name: 'Bike It Now!', location: 'Clyde (Otago Rail Trail)', url: 'https://www.bikeitnow.co.nz/clyde/' },
+                    { name: 'Commencal New Zealand', location: 'Queenstown (workshop only)', url: 'https://www.commencal.com/nz/en/' },
+                    { name: 'Off Road Adventures', location: 'Queenstown', url: 'https://offroad.co.nz/' }
+                ]
+            }
+        ];
+
+        // Cart Management
+        let cart = [];
+        try {
+            cart = JSON.parse(localStorage.getItem('filthy-cart') || '[]');
+        } catch(e) {
+            cart = [];
+        }
+
+        function saveCart() {
+            try {
+                localStorage.setItem('filthy-cart', JSON.stringify(cart));
+            } catch(e) {}
+            updateCartBadge();
+        }
+
+        function updateCartBadge() {
+            const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const badge = document.getElementById('cart-count');
+            if (count > 0) {
+                badge.textContent = count;
+                badge.style.display = 'flex';
+            } else {
+                badge.style.display = 'none';
+            }
+        }
+
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const existing = cart.find(item => item.id === productId);
+            
+            if (existing) {
+                existing.quantity++;
+            } else {
+                cart.push({ ...product, quantity: 1 });
+            }
+            
+            saveCart();
+            alert('Added to cart! 🛒');
+        }
+
+        function updateQuantity(productId, change) {
+            const item = cart.find(i => i.id === productId);
+            if (item) {
+                item.quantity += change;
+                if (item.quantity <= 0) {
+                    cart = cart.filter(i => i.id !== productId);
+                }
+                saveCart();
+                renderCart();
+            }
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            saveCart();
+            renderCart();
+        }
+
+        // Page Navigation
+        function showPage(pageName) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById(pageName).classList.add('active');
+            window.scrollTo(0, 0);
+
+            if (pageName === 'cart') {
+                renderCart();
+            }
+        }
+
+        function toggleMenu() {
+            document.getElementById('mobileMenu').classList.toggle('active');
+        }
+
+        // Render Functions
+        function renderProducts() {
+            const container = document.getElementById('product-list');
+            container.innerHTML = products.map(product => `
+                <div class="product-card">
+                    <div class="product-image">${product.name}</div>
+                    <div class="product-info">
+                        <h3>${product.name}</h3>
+                        <p>${product.description}</p>
+                        <div class="product-footer">
+                            <span class="price">$${product.price.toFixed(2)}</span>
+                            <button class="add-to-cart" onclick="addToCart(${product.id})">🛒 Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderStockists() {
+            const container = document.getElementById('stockists-list');
+            container.innerHTML = stockists.map(region => `
+                <div class="region-card">
+                    <h3>📍 ${region.region}</h3>
+                    <div class="stores-grid">
+                        ${region.stores.map(store => `
+                            <div class="store-item">
+                                ${store.url ? 
+                                    `<a href="${store.url}" target="_blank">${store.name} →</a>` :
+                                    `<strong>${store.name}</strong>`
+                                }
+                                <div class="store-location">${store.location}</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderCart() {
+            const container = document.getElementById('cart-content');
+            
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="cart-empty">
+                        <div style="font-size: 4rem; opacity: 0.3;">🛒</div>
+                        <h2 style="color: #666; margin-bottom: 1rem;">Your cart is empty</h2>
+                        <button class="btn btn-primary" onclick="showPage('products')">Start Shopping</button>
+                    </div>
+                `;
+                return;
+            }
+
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            
+            container.innerHTML = `
+                <div class="card">
+                    ${cart.map(item => `
+                        <div class="cart-item">
+                            <div class="cart-item-image"></div>
+                            <div class="cart-item-info">
+                                <h3>${item.name}</h3>
+                                <div class="cart-item-price">$${item.price.toFixed(2)}</div>
+                            </div>
+                            <div class="cart-item-actions">
+                                <div class="quantity-controls">
+                                    <button class="quantity-btn" onclick="updateQuantity(${item.id}, -1)">-</button>
+                                    <span class="quantity">${item.quantity}</span>
+                                    <button class="quantity-btn" onclick="updateQuantity(${item.id}, 1)">+</button>
+                                </div>
+                                <button class="remove-btn" onclick="removeFromCart(${item.id})">×</button>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+                
+                <div class="cart-total">
+                    <div class="total-row">
+                        <span>Total:</span>
+                        <span class="total-amount">$${total.toFixed(2)}</span>
+                    </div>
+                    <a href="https://filthy.net.nz" target="_blank" class="checkout-btn">
+                        Proceed to Checkout
+                    </a>
+                    <p style="text-align: center; font-size: 0.875rem; color: #666;">
+                        You'll be redirected to our store to complete your purchase
+                    </p>
+                </div>
+            `;
+        }
+
+        function sendMessage() {
+            const name = document.getElementById('contactName').value;
+            const email = document.getElementById('contactEmail').value;
+            const message = document.getElementById('contactMessage').value;
+            
+            const subject = 'Enquiry from ' + (name || 'Customer');
+            const body = 'From: ' + (name || 'Not provided') + '\nEmail: ' + (email || 'Not provided') + '\n\nMessage:\n' + message;
+            
+            window.location.href = 'mailto:sales@filthy.net.nz?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+        }
+
+        // Initialize
+        renderProducts();
+        renderStockists();
+        updateCartBadge();
+    </script>
+</body>
+</html>
